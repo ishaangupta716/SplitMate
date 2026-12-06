@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+/*
+ * SplitMate design tokens.
+ * Direction: white canvas, hairline borders, one mint green, Inter. Based on
+ * the supplied reference screen.
+ *
+ * Contrast (WCAG, calculated):
+ *   ink on white 17.7:1 · ink-2 10.3:1 · muted 4.8:1
+ *   white on brand-600 4.7:1 (primary button) · white on brand-700 6.4:1
+ *   positive on white 5.0:1 · negative on white 6.5:1
+ *   line-strong (input border) on white 3.1:1
+ * brand-400 is decorative only (logo mark, tints); it is too light for text.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #06845e;
+  --color-brand-700: #056b4c;
+  --color-brand-800: #064e3b;
+
+  --color-ink: #111827;
+  --color-ink-2: #374151;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-line-strong: #8a92a0;
+  --color-panel: #f9fafb;
+
+  --color-positive: #15803d;
+  --color-positive-soft: #f0fdf4;
+  --color-negative: #b91c1c;
+  --color-negative-soft: #fef2f2;
+  --color-warning: #92400e;
+  --color-warning-soft: #fffbeb;
+  --color-info: #1e40af;
+  --color-info-soft: #eff6ff;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
