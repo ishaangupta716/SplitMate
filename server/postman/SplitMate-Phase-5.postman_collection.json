@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "SplitMate - Phase 5 Balances & Settlements",
+    "description": "Set baseUrl, token and groupId before running requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "PASTE_FRESH_ACCESS_TOKEN_HERE" },
+    { "key": "groupId", "value": "1" },
+    { "key": "paidToUserId", "value": "2" },
+    { "key": "settlementAmount", "value": "300.00" }
+  ],
+  "item": [
+    {
+      "name": "Get group balances",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/balances"
+      }
+    },
+    {
+      "name": "Get settlement suggestions",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/settlements/suggestions"
+      }
+    },
+    {
+      "name": "Record settlement (logged-in user pays paidToUserId)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paidToUserId\": {{paidToUserId}},\n  \"amount\": {{settlementAmount}},\n  \"paymentDate\": \"2026-12-04\",\n  \"note\": \"SplitMate Phase 5 test payment\"\n}"
+        },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/settlements"
+      }
+    },
+    {
+      "name": "Get settlement history",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/settlements"
+      }
+    }
+  ]
+}

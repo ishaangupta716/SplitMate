@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "SplitMate - Phase 4 Expenses",
+    "description": "Expense CRUD, equal splits, Exact splits, and authorization tests. Set baseUrl, token, groupId, payerUserId, and memberUserId before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "PASTE_JWT_HERE" },
+    { "key": "groupId", "value": "1" },
+    { "key": "expenseId", "value": "1" },
+    { "key": "payerUserId", "value": "1" },
+    { "key": "memberUserId", "value": "2" }
+  ],
+  "item": [
+    {
+      "name": "Create equal expense",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Dinner\",\n  \"description\": \"Dinner after reaching Goa\",\n  \"amount\": 1200.00,\n  \"expenseDate\": \"2026-12-04\",\n  \"splitType\": \"EQUAL\",\n  \"paidByUserId\": {{payerUserId}}\n}" },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/expenses"
+      }
+    },
+    {
+      "name": "Create Exact expense",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Hotel booking\",\n  \"description\": \"Exact room allocation\",\n  \"amount\": 1500.00,\n  \"expenseDate\": \"2026-12-04\",\n  \"splitType\": \"EXACT\",\n  \"paidByUserId\": {{payerUserId}},\n  \"splits\": [\n    { \"userId\": {{payerUserId}}, \"amount\": 900.00 },\n    { \"userId\": {{memberUserId}}, \"amount\": 600.00 }\n  ]\n}" },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/expenses"
+      }
+    },
+    {
+      "name": "List group expenses",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/expenses"
+      }
+    },
+    {
+      "name": "Get one expense",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/expenses/{{expenseId}}"
+      }
+    },
+    {
+      "name": "Update expense",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Dinner updated\",\n  \"description\": \"Updated amount\",\n  \"amount\": 1300.00,\n  \"expenseDate\": \"2026-12-04\",\n  \"splitType\": \"EQUAL\",\n  \"paidByUserId\": {{payerUserId}}\n}" },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/expenses/{{expenseId}}"
+      }
+    },
+    {
+      "name": "Delete expense",
+      "request": {
+        "method": "DELETE",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": "{{baseUrl}}/api/groups/{{groupId}}/expenses/{{expenseId}}"
+      }
+    }
+  ]
+}

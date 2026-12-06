@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: splitmate
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/splitmate}
+    username: ${DB_USERNAME:splitmate}
+    password: ${DB_PASSWORD:splitmate}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    # Development-only fallback. Replace with a private random Base64 secret in production.
+    secret: ${JWT_SECRET:MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    org.springframework.security: INFO
